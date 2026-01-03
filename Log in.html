@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenvia Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+
+    .logincontainer {
+      margin: 70px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 15px;
+    }
+
+    .form {
+      background-color: rgb(112, 116, 116);
+      padding: 30px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .form:hover {
+      box-shadow: 3px 5px 10px 4px rgb(59, 50, 50);
+      transform: translateY(-5px);
+      transition: 0.3s ease;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #000;
+    }
+
+    label {
+      color: #000;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      height: 30px;
+    }
+
+    input:focus {
+      border-color: #000;
+      outline: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .forget-password {
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .p1 {
+      color: #000;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      background: #111;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle .bar {
+      background: white;
+      height: 3px;
+      width: 25px;
+      margin: 4px 0;
+    }
+
+
+    .main-footer {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 60px 20px 30px;
+    }
+
+    .input-container {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      padding: 1px 4px;
+      background-color: white;
+    }
+
+    .icon {
+      color: #555;
+      margin-right: 10px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .input-container input {
+      border: none;
+      outline: none;
+      width: 100%;
+      padding: 1px;
+    }
+
+    .input-container:focus-within {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    /* TABLET */
+    @media (max-width: 1024px) {
+      body {
+        background-color: #c2c1bf;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: #111;
+        width: 100%;
+        flex-direction: column;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        padding: 15px;
+        text-align: center;
+      }
+
+      .logincontainer {
+        padding: 20px;
+      }
+
+      .form {
+        width: 100%;
+      }
+    }
+
+    /* SMALL DEVICES */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      .form {
+        padding: 20px;
+      }
+    }
+
+
+    /* TABLET */
+    @media (max-width: 1024px) {
+      body {
+        background-color: #c2c1bf;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        background: #111;
+        width: 100%;
+        flex-direction: column;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        padding: 15px;
+        text-align: center;
+      }
+
+      .logincontainer {
+        padding: 20px;
+      }
+
+      .form {
+        width: 100%;
+      }
+    }
+
+    /* SMALL DEVICES */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      .form {
+        padding: 20px;
+      }
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cart-img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .cart-info {
+      flex: 1;
+    }
+
+    .cart-name {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-controls button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: #000;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .qty-controls button:hover {
+      background: #ff7a18;
+    }
+
+    .cart-price {
+      font-weight: bold;
+    }
+
+    .cart-dropdown {
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      background: white;
+      z-index: 9999;
+      display: none;
+    }
+
+    .cart-dropdown.show {
+      display: block;
+    }
+
+    .input-container {
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .input-container input {
+      flex: 1;
+      border: none !important;
+      outline: none !important;
+      padding: 10px;
+      margin-bottom: 0 !important;
+    }
+
+    #togglePassword {
+      cursor: pointer;
+      z-index: 10;
+      padding: 0 10px;
+    }
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 20px;
+    position: relative;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #111;
+    padding: 20px 0;
+    z-index: 1000;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: flex; 
+  }
+
+  .logincontainer {
+    margin: 20px;
+    padding: 10px;
+  }
+}
+.dropdown-menu {
+  display: none;
+  list-style: none;
+  background: #222;
+}
+
+.dropdown.active .dropdown-menu {
+  display: block;
+}
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img
+        src="https://img.freepik.com/premium-vector/women-handbag-minimalist-logo-handmade-bag_513640-4060.jpg?semt=ais_hybrid&w=740&q=80"
+        alt="Zenvia Logo" class="logo-img">
+      <span class="brand-name">ZENVIA</span>
+    </div>
+
+    <div class="menu-toggle" id="mobile-menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="javascript:void(0)" class="dropdown-toggle">Gallery <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li class="dropdown-submenu">
+            <a href="javascript:void(0)" class="dropdown-toggle"><a href="#men">Men <i
+                  class="fas fa-chevron-right"></i></a></a>
+            <ul class="dropdown-menu nested">
+              <li><a href="#bag-section">Wallets</a></li>
+              <li><a href="#backpack">Backpack</a></li>
+              <li><a href="#laptop">Laptop Bags</a></li>
+              <li><a href="#duffel">Duffel Bags</a></li>
+              <li><a href="#crossbody">CrossBodyBag</a></li>
+              <li><a href="#luggagebag">Luggage Bags</a></li>
+            </ul>
+          </li>
+          <li class="dropdown-submenu">
+            <a href="javascript:void(0)" class="dropdown-toggle">Women <i class="fas fa-chevron-right"></i></a>
+            <ul class="dropdown-menu nested">
+              <li><a href="#sling">Sling Bag</a></li>
+              <li><a href="#back">Backpack</a></li>
+              <li><a href="#pouch">Pouch</a></li>
+              <li><a href="#handbag">HandBag</a></li>
+              <li><a href="#tote">Tote Bag</a></li>
+              <li><a href="#womencrossbody">CrossBodyBag</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </li>
+      <li><a href="./index.html#brand">Brands</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#feedback">Feedback</a></li>
+      <li><a href="./singup.html">Sign-up</a></li>
+      <li><a href="./Log in.html">Login </a></li>
+
+
+
+      <div class="cart-header" onclick="toggleCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount">0</span>
+      </div>
+      <div class="cart-dropdown" id="cartDropdown">
+        <h4>Your Add to Cart Item</h4>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+          Total: $<span id="totalPrice">0</span><br>
+          <button class="btn"><a href="./order.html">Check Out</button></a>
+        </div>
+      </div>
+    </ul>
+  </nav>
+  <div class="logincontainer">
+    <div class="form">
+      <h1>Login</h1>
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <label>Username</label>
+        <div class="input-container">
+          <i class="fas fa-user icon"></i>
+          <input type="text" id="user" placeholder="Enter your username" required>
+        </div>
+        <p id="userError" style="color:black; font-size: 12px; margin: 0;"></p>
+        <br>
+
+        <label>Password</label>
+        <div class="input-container">
+          <i class="fas fa-lock icon"></i>
+          <input type="password" id="pass" placeholder="Enter your password" required>
+          <i class="fas fa-eye" id="togglePassword" style="cursor: pointer; padding: 0 10px; color: #555;"></i>
+        </div>
+        <p id="passError" style="color:black; font-size: 12px; margin: 0;"></p>
+
+        <div class="forget-password">
+          <a href="#">Forgot Password?</a>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+      <div>
+        <p class="p1">For Sign-up <a href="./singup.html">Sign-up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById("user").value.trim();
+      const password = document.getElementById("pass").value.trim();
+      const userError = document.getElementById("userError");
+      const passError = document.getElementById("passError");
+      userError.textContent = "";
+      passError.textContent = "";
+
+      let isValid = true;
+
+      // Username Validation
+      if (username === "") {
+        userError.textContent = "Username is required!";
+        isValid = false;
+      } else if (username.length < 4) {
+        userError.textContent = "Username must be at least 4 characters long.";
+        isValid = false;
+      } else if (!/^[a-zA-Z0-9]+$/.test(username)) {  // Only letters and numbers allowed
+        userError.textContent = "Username can only contain letters and numbers!";
+        isValid = false;
+      }
+
+      // Password Validation
+      if (password === "") {
+        passError.textContent = "Password is required!";
+        isValid = false;
+      } else if (password.length < 6) {
+        passError.textContent = "Password must be at least 6 characters long.";
+        isValid = false;
+      } else if (!/[A-Z]/.test(password)) {
+        passError.textContent = "Password must contain at least one uppercase letter.";
+        isValid = false;
+      } else if (!/[0-9]/.test(password)) {
+        passError.textContent = "Password must contain at least one number.";
+        isValid = false;
+      } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        passError.textContent = "Password must contain at least one special character.";
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert("Login Successful!");
+        window.location.href = "index.html";
+      }
+
+      return false;
+    } document.addEventListener('DOMContentLoaded', function () {
+      const togglePassword = document.querySelector('#togglePassword');
+      const passwordField = document.querySelector('#pass');
+
+      togglePassword.addEventListener('click', function () {
+        if (passwordField.getAttribute('type') === 'password') {
+          passwordField.setAttribute('type', 'text');
+          this.classList.remove('fa-eye-slash');
+          this.classList.add('fa-eye');
+        }
+        else {
+          passwordField.setAttribute('type', 'password');
+          this.classList.remove('fa-eye');
+          this.classList.add('fa-eye-slash');
+        }
+      });
+    });
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+    mobileMenu.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      mobileMenu.classList.toggle('is-active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+    const dropdownToggle = document.querySelector('.dropdown-toggle');
+    const dropdownMenu = document.querySelector('.dropdown-menu');
+
+    dropdownToggle.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        dropdownMenu.classList.toggle('active');
+      }
+    });
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function updateCartUI() {
+      const cartItems = document.getElementById("cartItems");
+      const cartCount = document.getElementById("cartCount");
+      const totalPrice = document.getElementById("totalPrice");
+
+      if (!cartItems) return;
+
+      cartItems.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price * item.qty;
+
+        cartItems.innerHTML += `
+      <div class="cart-item">
+        <img src="${item.image}" class="cart-img">
+
+        <div class="cart-info">
+          <p class="cart-name">${item.name}</p>
+
+          <div class="qty-controls">
+            <button onclick="decreaseQty(${index})">−</button>
+            <span>${item.qty}</span>
+            <button onclick="increaseQty(${index})">+</button>
+          </div>
+        </div>
+
+        <span class="cart-price">$${item.price * item.qty}</span>
+      </div>
+    `;
+      });
+
+      cartCount.innerText = cart.length;
+      totalPrice.innerText = total;
+    }
+
+    function increaseQty(index) {
+      cart[index].qty++;
+      saveCart();
+    }
+
+    function decreaseQty(index) {
+      if (cart[index].qty > 1) {
+        cart[index].qty--;
+      } else {
+        cart.splice(index, 1);
+      }
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    document.querySelectorAll(".add-to-cart").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.name;
+        const price = parseFloat(btn.dataset.price);
+        const image = btn.dataset.image;
+
+        const found = cart.find(item => item.name === name);
+
+        if (found) {
+          found.qty++;
+        } else {
+          cart.push({ name, price, image, qty: 1 });
+        }
+
+        saveCart();
+      });
+    });
+
+    function toggleCart() {
+      document.getElementById("cartDropdown").classList.toggle("show");
+    }
+
+    window.onload = updateCartUI;
+
+
+    function toggleCart() {
+      cartDropdown.style.display =
+        cartDropdown.style.display === "block" ? "none" : "block";
+    }
+  </script>
+
+
+</body>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<footer class="main-footer">
+  <div class="footer-container">
+
+
+    <div class="footer-col brand-info">
+      <h4>About Us</h4>
+      Zenvia Bag is a premium lifestyle brand committed to creating stylish, durable, and functional bags. Every bag is
+      crafted with attention to detail, using high-quality materials and thoughtful design to ensure both elegance and
+      practicality.
+
+      Our collections are designed for modern individuals who value quality, style, and functionality in their everyday
+      life. Whether for work, travel, or daily use, Zenvia Bag combines fashion with reliability, allowing you to carry
+      confidence wherever you go.
+
+      Zenvia Bag – Designed for Style. Built for Life.
+      <div class="social-links">
+        <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/accounts/login/?hl=en" aria-label="Instagram"><i
+            class="fab fa-instagram"></i></a>
+        <a href="https://x.com/" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://pk.linkedin.com/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+
+
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#women">Women's Collection</a></li>
+        <li><a href="#mens">Men's Collection</a></li>
+        <li><a href="#laptop">Travel</a></li>
+        <li><a href="#backpack">Daily Carry</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col newsletter">
+      <h4>Stay Updated</h4>
+      <p>Subscribe to get special offers and first look at new arrivals.</p>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your Email">
+        <button type="submit">Join</button>
+      </form>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 ZENVIA BAGS. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</html>
